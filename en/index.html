@@ -170,6 +170,8 @@
   .review .rcard blockquote{font-family:var(--head);font-weight:500;font-size:1.15rem;line-height:1.4;max-width:none;margin:0;flex:1}
   .review .rcard figcaption{display:flex;flex-direction:column;gap:3px;font-size:.92rem}
   .rcard figcaption strong{color:var(--text,#fff);font-weight:600}
+  .rcard--wide{grid-column:1/-1}
+  .review .rcard--wide blockquote{font-size:1.4rem}
   @media (max-width:860px){.review__grid{grid-template-columns:1fr}}
 
   /* FAQ */
@@ -418,9 +420,14 @@
       <div class="review__head" data-reveal>
         <div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div>
         <h2 class="h2">What my clients say</h2>
-        <p class="note-tr" style="margin-top:12px">My clients so far are agents and hosts in Germany and Austria. Reviews translated from German.</p>
+        <p class="note-tr" style="margin-top:12px">My clients so far are hosts and agents in Germany, Austria and the UK. Reviews from German-speaking clients are translated.</p>
       </div>
       <div class="review__grid">
+        <figure class="rcard rcard--wide" data-reveal>
+          <div class="rcard__stars" aria-hidden="true">★★★★★</div>
+          <blockquote>“That is just fabulous, and so efficiently and professionally done. I'm very impressed.”</blockquote>
+          <figcaption><strong>Kenneth Wilson</strong><span>Ravenbridge Mill, Cumbria, UK</span><a href="https://www.ravenbridgemill.co.uk" target="_blank" rel="noopener">ravenbridgemill.co.uk</a></figcaption>
+        </figure>
         <figure class="rcard" data-reveal>
           <div class="rcard__stars" aria-hidden="true">★★★★★</div>
           <blockquote>“Mr. Gojic implemented my requests promptly and professionally. The price-performance ratio is outstanding. I am extremely satisfied with the work and will gladly contact Mr. Gojic again for my next project.”</blockquote>
