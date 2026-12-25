@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ivan Gojic | Immobilienfilme aus Exposé-Fotos</title>
-<meta name="description" content="Komplette Objektfilme aus Ihren vorhandenen Exposé-Fotos. Ohne Drehtag, ohne Termin vor Ort. Querformat und Hochformat für Instagram, fertig in 48 Stunden.">
+<meta name="description" content="Komplette Objektfilme aus Ihren vorhandenen Exposé-Fotos. Ohne Drehtag, ohne Termin vor Ort. Querformat und Hochformat für Instagram, fertig in 24 Stunden, meist sogar schneller.">
 <link rel="preload" href="films/hero.jpg" as="image">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.className="js"</script>
@@ -80,7 +80,11 @@ section{padding-block:var(--sec)}section[id]{scroll-margin-top:68px}
 .switch button{position:relative;font-weight:700;font-size:1rem;line-height:1;min-height:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;transition:color .25s}
 .switch button:hover{color:var(--ink)}
 .switch button[aria-pressed="true"]{color:var(--ink)}
-.switch.is-b button[aria-pressed="true"]{color:#fff}
+.switch.is-b button[aria-pressed="true"],.switch.is-c button[aria-pressed="true"]{color:#fff}
+.switch--3{grid-template-columns:repeat(3,1fr)}
+.switch--3::before{width:calc((100% - 16px)/3)}
+.switch.is-c::before{transform:translateX(calc(200% + 8px));background:var(--green)}
+@media (max-width:519px){.switch--3 button{font-size:.875rem}}
 .js .hero .screen__frame{transform:rotateX(10deg) rotateY(-12deg) scale(.94);transform-origin:50% 60%;transition:transform 1.3s var(--ease)}
 .js .hero .screen.is-in .screen__frame{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 .js .hero .screen.is-live .screen__frame{transition:transform .35s ease-out}
@@ -172,6 +176,7 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:.7rem;height:.7rem;margin-right:.35rem;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:translateY(-25%) rotate(45deg);transition:transform .3s var(--ease)}
 details[open] summary::after{transform:translateY(25%) rotate(-135deg)}
 details p{color:var(--muted);padding-bottom:1.35rem;max-width:62ch}
+details p a{color:var(--green);font-weight:700;text-underline-offset:4px}
 details[open] p{animation:open .5s var(--ease)}
 @keyframes open{from{opacity:0;transform:translateY(-8px)}}
 
@@ -241,7 +246,7 @@ details[open] p{animation:open .5s var(--ease)}
   <div class="wrap hero__grid">
     <div>
       <h1 data-split>Ihre Fotos zeigen Räume. <em>Ein Film zeigt das Zuhause.</em></h1>
-      <p class="lead" data-in>Aus Ihren Exposé-Fotos mache ich einen fertigen Objektfilm. Ohne Drehtag, in 48 Stunden.</p>
+      <p class="lead" data-in>Aus Ihren Exposé-Fotos mache ich einen fertigen Objektfilm. Ohne Drehtag, in 24 Stunden, meist sogar schneller.</p>
       <a class="btn" href="#kontakt" data-in>Kostenlose Vorschau anfragen
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -374,7 +379,7 @@ details[open] p{animation:open .5s var(--ease)}
       <span class="steps__line" aria-hidden="true"></span>
       <li><span class="steps__n" aria-hidden="true">1</span><h3>Sie schicken einen Link</h3><p>Ihr Inserat oder Ihre Website genügt.</p></li>
       <li><span class="steps__n" aria-hidden="true">2</span><h3>Sie sehen die Vorschau</h3><p>Ein kurzer Clip Ihres Objekts, kostenlos.</p></li>
-      <li><span class="steps__n" aria-hidden="true">3</span><h3>Film in 48 Stunden</h3><p>Nach Zusage und Zahlung ist der ganze Film fertig.</p></li>
+      <li><span class="steps__n" aria-hidden="true">3</span><h3>Film in 24 Stunden</h3><p>Nach Zusage und Zahlung, meist sogar schneller.</p></li>
     </ol>
   </div>
 </section>
@@ -383,7 +388,7 @@ details[open] p{animation:open .5s var(--ease)}
   <div class="wrap">
     <div class="head"><h2 data-split>Ein kompletter Film, ohne Drehtag</h2></div>
     <ul class="why__grid">
-      <li><b class="why__big"><span data-count="48">48</span> h</b><h3>Schnell fertig</h3><p>Ein Videograf braucht oft Wochen.</p></li>
+      <li><b class="why__big"><span data-count="24">24</span> h</b><h3>Schnell fertig</h3><p>Meist sogar schneller. Ein Videograf braucht oft Wochen.</p></li>
       <li><b class="why__big">0</b><h3>Kein Termin vor Ort</h3><p>Ihre Fotos reichen, bei jedem Wetter.</p></li>
       <li><b class="why__big">2</b><h3>Quer und Hoch</h3><p>Für Website, Portale und Instagram.</p></li>
       <li><b class="why__big">∞</b><h3>Korrekturen</h3><p>Ich ändere, bis der Film sitzt.</p></li>
@@ -402,6 +407,14 @@ details[open] p{animation:open .5s var(--ease)}
       <details>
         <summary>Sieht das Objekt im Film aus wie in echt?</summary>
         <p>Ja. Architektur, Räume, Möbel und Ausblick bleiben so, wie sie fotografiert wurden. Fällt Ihnen eine Stelle auf, tausche ich die Szene aus.</p>
+      </details>
+      <details>
+        <summary>Woher weiß ich, dass ich den Film wirklich bekomme?</summary>
+        <p>Sie sehen zuerst kostenlos einen Vorschau-Clip Ihres eigenen Objekts. Erst wenn er Sie überzeugt, bekommen Sie eine Rechnung mit meinem vollen Namen und meiner Adresse. Was andere Kunden sagen, können Sie <a href="https://g.page/r/CYuMeN-AV6TvECE" target="_blank" rel="noopener">auf Google nachlesen</a>.</p>
+      </details>
+      <details>
+        <summary>Was, wenn mir der Film nicht gefällt?</summary>
+        <p>Dann ändere ich ihn. Tempo, Musik, Reihenfolge oder einzelne Szenen: Die Korrekturrunden sind unbegrenzt und im Preis enthalten.</p>
       </details>
       <details>
         <summary>Was kostet ein Film?</summary>
@@ -482,7 +495,7 @@ details[open] p{animation:open .5s var(--ease)}
   function sw(root,fn){
     var btns=$$("button",root);
     function set(v,user){
-      root.classList.toggle("is-b",v==="b");
+      root.classList.toggle("is-b",v==="b");root.classList.toggle("is-c",v==="c");
       btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.v===v))});
       fn(v,user);
     }
